@@ -1,0 +1,82 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:notatnik"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="notatnik.MainWindow"
+        Title="Notatnik"
+        Width="1000"
+        Height="700"
+        MinWidth="700"
+        MinHeight="500">
+    <Grid RowDefinitions="Auto,*,190,Auto,Auto" RowSpacing="12" Margin="20">
+        <Grid Grid.Row="0" RowDefinitions="Auto,Auto" RowSpacing="6">
+            <TextBlock Text="Tytuł" />
+            <TextBox Grid.Row="1"
+                     Name="TitleTextBox"
+                     PlaceholderText="Wpisz tytuł notatki"
+                     TextChanged="TitleTextBox_OnTextChanged" />
+        </Grid>
+
+        <Grid Grid.Row="1" RowDefinitions="Auto,*" RowSpacing="6">
+            <TextBlock Grid.Row="0" Text="Treść" />
+            <TextBox Grid.Row="1"
+                     Name="ContentTextBox"
+                     AcceptsReturn="True"
+                     TextWrapping="Wrap"
+                     VerticalContentAlignment="Top"
+                     PlaceholderText="Wpisz treść notatki" />
+        </Grid>
+
+        <Grid Grid.Row="2" ColumnDefinitions="2*,3*" ColumnSpacing="12">
+            <Grid Grid.Column="0" RowDefinitions="Auto,*" RowSpacing="6">
+                <TextBlock Grid.Row="0" Text="Zapisane notatki" />
+                <ListBox Grid.Row="1"
+                         Name="NotesList"
+                         SelectionChanged="NotesList_OnSelectionChanged">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="local:NoteEntry">
+                            <StackPanel Spacing="2">
+                                <TextBlock Text="{Binding Title}"
+                                           FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding FormattedDate}"
+                                           FontSize="12"
+                                           Opacity="0.7" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Grid>
+
+            <Grid Grid.Column="1"
+                  RowDefinitions="Auto,Auto,Auto,*"
+                  RowSpacing="6">
+                <TextBlock Grid.Row="0" Text="Podgląd" />
+                <TextBlock Grid.Row="1"
+                           Name="PreviewTitleText"
+                           FontSize="18"
+                           FontWeight="SemiBold" />
+                <TextBlock Grid.Row="2"
+                           Name="PreviewDateText"
+                           FontSize="12"
+                           Opacity="0.7" />
+                <ScrollViewer Grid.Row="3"
+                              VerticalScrollBarVisibility="Auto">
+                    <TextBlock Name="PreviewContentText"
+                               TextWrapping="Wrap" />
+                </ScrollViewer>
+            </Grid>
+        </Grid>
+
+        <Button Grid.Row="3"
+                Name="SaveButton"
+                Content="Zapisz notatkę"
+                HorizontalAlignment="Left"
+                Click="SaveButton_OnClick" />
+        <TextBlock Grid.Row="4"
+                   Name="StatusText"
+                   MinHeight="20"
+                   TextWrapping="Wrap" />
+    </Grid>
+</Window>
